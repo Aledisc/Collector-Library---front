@@ -2,10 +2,14 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
+import Button from './components/button/button.jsx'
+import Form from './components/form/form.jsx'
+
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [tipo, setTipo] = useState(null)
 
   return (
     <>
@@ -15,19 +19,23 @@ function App() {
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
         </div>
-        <div>
-          <h1>aeiou </h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+        <h1>
+          Collector Library - Front
+        </h1>
         <button
           className="counter"
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
         </button>
+        <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
+        <Button text="Crear Book" onClick={() => setTipo("book")} />
+        <Button text="Crear Author" onClick={() => setTipo("author")} />
+        
+        </div>
+        {tipo && <Form tipo={tipo} />}
       </section>
+
 
       <div className="ticks"></div>
 
